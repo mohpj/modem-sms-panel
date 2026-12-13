@@ -1,58 +1,56 @@
-# پنل پیامک مودم نتربیت (Modem SMS Panel)
+# Modem SMS Panel
 
-**Bulk SMS panel for the Neterbit NWR-940X modem with a Samantel SIM — send personalised reminder messages to your own customers, straight from the modem's web panel.**
+**Bulk SMS panel for the Neterbit NWR-940X modem with a Samantel SIM — send personalised reminder messages to your own customers, straight from the modem's web panel, with no third-party SMS gateway in between.**
 
-پنل ارسال پیامک گروهی برای مودم **Neterbit NWR-940X** با سیم‌کارت **سامانتل**: پیام‌های یادآوری و اطلاع‌رسانی به مشتری‌های خودتان را مستقیم از پنل مودم بفرستید، بدون نیاز به پنل‌های پیامکی واسطه.
+## Features (v3.1)
 
-## امکانات نسخه ۳.۱
+- Controlled, serial sending — messages go out one by one with a delay between them, so neither the SIM nor the modem gets overloaded
+- Delivery verification against the modem's own message list, not just trust in the click
+- Automatic cleanup of sent-message copies from the modem's limited (20-message) storage
+- Safe resume after stopping: numbers that already received a message are never sent to twice
+- No stored password: the modem panel password is never saved anywhere; you enter it yourself each time
 
-- ارسال سریالی و کنترل‌شده، یکی‌یکی با فاصله بین پیام‌ها تا سیم‌کارت و مودم زیر فشار نروند
-- تأیید ارسال از روی لیست پیام‌های دستگاه، نه فقط اعتماد به کلیک
-- پاک‌سازی خودکار کپی پیام‌های ارسالی از حافظه محدود (۲۰تایی) مودم
-- ادامه امن بعد از توقف: شماره‌هایی که ارسال شده‌اند دوباره پیام نمی‌گیرند
-- بدون ذخیره رمز: رمز پنل مودم هیچ‌جا ذخیره نمی‌شود و هر بار خودتان واردش می‌کنید
+## Two ways to use it
 
-## دو روش استفاده
+### 1. Browser bookmarklet (recommended)
 
-### ۱. بوکمارکلت مرورگر (پیشنهادی)
+1. Open `sms-panel-bookmark-v31.html` in your browser.
+2. Drag the "📩 Modem SMS Panel" button onto your bookmarks bar.
+3. Open the modem panel (`192.168.1.1`) and log in.
+4. Click the bookmark — the sending panel opens on top of the modem page.
+5. Enter the numbers and message text, then press "Start sending".
 
-1. فایل `sms-panel-bookmark-v31.html` را در مرورگر باز کنید.
-2. دکمه «📩 پنل پیامک مودم» را به نوار بوکمارک بکشید.
-3. وارد پنل مودم شوید (`192.168.1.1`) و لاگین کنید.
-4. روی بوکمارک کلیک کنید تا پنل ارسال روی همان صفحه باز شود.
-5. شماره‌ها و متن پیام را وارد کنید و «شروع ارسال» را بزنید.
+The console version of the same panel is `sms-panel-console-v31.js`, for those who prefer to run the code directly in the browser console (DevTools) on the modem panel page.
 
-نسخه کنسولی همان پنل در `sms-panel-console-v31.js` است؛ برای کسانی که ترجیح می‌دهند کد را مستقیم در کنسول مرورگر (DevTools) روی صفحه پنل مودم اجرا کنند.
-
-### ۲. اسکریپت پایتون
+### 2. Python script
 
 ```bash
 python sms-sender-v1.py
 ```
 
-- شماره‌ها را در `numbers.txt` بگذارید (هر خط یک شماره).
-- متن پیام را در `message.txt` بنویسید.
-- اسکریپت رمز پنل مودم را هنگام اجرا می‌پرسد؛ رمز **هیچ‌جا ذخیره نمی‌شود**.
-- پیام‌ها یکی‌یکی با مکث بین آن‌ها ارسال می‌شوند (پیش‌فرض: ۶۰ ثانیه، سقف ۸۰ پیام در هر اجرا — در ابتدای فایل قابل تنظیم است).
-- نتیجه هر ارسال در `sent_log.csv` ثبت می‌شود و در اجرای بعدی، شماره‌های ثبت‌شده رد می‌شوند؛ پس می‌توانید وسط کار متوقف کنید و بعداً ادامه دهید.
+- Put the numbers in `numbers.txt` (one per line).
+- Write the message text in `message.txt`.
+- The script asks for the modem panel password at runtime; the password is **never stored anywhere**.
+- Messages are sent one by one with a pause between them (default: 60 seconds, max 80 messages per run — adjustable at the top of the file).
+- Every result is recorded in `sent_log.csv`, and recorded numbers are skipped on the next run, so you can stop mid-way and continue later.
 
-## نکات ایمنی و استفاده درست
+## Safety and proper use
 
-- این ابزار برای پیام به **مشتری‌های خودتان** (یادآوری، رسیدن کالا، آماده بودن نتیجه و…) ساخته شده است، نه ارسال تبلیغاتی سرد به شماره‌های ناشناس. برای تبلیغات انبوه از پنل‌های رسمی پیامکی استفاده کنید.
-- فاصله بین پیام‌ها را کم نکنید؛ ارسال پشت‌سرهم می‌تواند باعث محدود شدن سیم‌کارت شود.
-- رمز پنل مودم را فقط در خود پنل یا هنگام پرسش اسکریپت وارد کنید و آن را در هیچ فایلی ننویسید.
+- This tool is built for messaging **your own customers** (reminders, order-ready notices, result notifications, …), not cold advertising to unknown numbers. For bulk marketing, use an official SMS panel.
+- Do not shorten the delay between messages; rapid-fire sending can get the SIM restricted.
+- Enter the modem panel password only in the panel itself or when the script asks for it, and never write it into any file.
 
-## تاریخچه نسخه‌ها
+## Version history
 
-| نسخه | توضیح |
+| Version | Description |
 | --- | --- |
-| ۱ | اسکریپت پایتون و اولین پنل کنسولی |
-| ۲ | پنل بوکمارکلت |
-| ۳ | تأیید ارسال از روی لیست دستگاه و پاک‌سازی خودکار حافظه مودم |
-| ۳.۱ | نسخه فعلی، تست‌شده و در حال استفاده |
+| 1 | Python script and the first console panel |
+| 2 | Bookmarklet panel |
+| 3 | Delivery verification against the device message list and automatic modem-storage cleanup |
+| 3.1 | Current version, tested and in daily use |
 
-ایده‌های توسعه بعدی در [panel-expansion-ideas.md](panel-expansion-ideas.md) ثبت شده‌اند.
+Ideas for future development are recorded in [panel-expansion-ideas.md](panel-expansion-ideas.md).
 
-## مجوز
+## License
 
-هنوز مجوزی انتخاب نشده است؛ همه حقوق برای نویسنده محفوظ است مگر اینکه فایل مجوز اضافه شود.
+No license has been chosen yet; all rights are reserved by the author unless a license file is added.
